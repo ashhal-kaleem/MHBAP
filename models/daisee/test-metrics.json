@@ -1,0 +1,231 @@
+{
+  "status": "test_scored_single_pass",
+  "checkpoint": {
+    "file": "daisee_best_validation_not_qualified.pt",
+    "sha256": "0993dacb821b8e5090cdea73a24248cbe12d7b5111f7be1647beecf3565259d1",
+    "arm": "B_weaker_occupancy",
+    "epoch": 7,
+    "gate_qualified": false,
+    "val_accuracy": 0.6971658502449265,
+    "val_balanced_accuracy": 0.566856152578531,
+    "val_macro_f1": 0.5356613236154257,
+    "acceptance_failures": [
+      "accuracy not above Train-majority"
+    ]
+  },
+  "note": "Not gate-qualified on validation. Test scored once, no tuning, no retraining, no new checkpoint.",
+  "target": {
+    "low": [
+      0,
+      1
+    ],
+    "high": [
+      2,
+      3
+    ]
+  },
+  "coverage": {
+    "scored": 1784,
+    "expected": 1784,
+    "fraction": 1.0,
+    "complete": true
+  },
+  "majority_labels_from_train": {
+    "Boredom": 0,
+    "Engagement": 1,
+    "Confusion": 0,
+    "Frustration": 0
+  },
+  "test_cache": {
+    "jpeg_quality": 90,
+    "resolution": 256,
+    "frames_per_clip": 8,
+    "splits": {
+      "Test": {
+        "clips_found": 1866,
+        "ambiguous_video_ids": 0,
+        "missing_clip_files": 0,
+        "unlabeled_clip_files": 82,
+        "matched_input_clips": 1784,
+        "processed": 1784,
+        "extracted": 1784,
+        "skipped": 0,
+        "skipped_reasons": {},
+        "frames_written": 14272,
+        "jpeg_bytes": 153926343,
+        "recovered": 31,
+        "short_clips_repeated_frames": 0,
+        "unique_frames_center_cropped": 444
+      }
+    },
+    "cache_location": "session scratch only",
+    "elapsed_seconds": 567.52,
+    "total_jpeg_bytes": 153926343
+  },
+  "test": {
+    "acc": 0.7261771300448431,
+    "balanced_accuracy": 0.5415723011284077,
+    "macro_f1": 0.49407817589405306,
+    "f1_per_class": [
+      0.6832739803659537,
+      0.30488237142215247
+    ],
+    "majority_baseline_accuracy": 0.9016255605381166,
+    "majority_baseline_balanced_accuracy": 0.5,
+    "majority_baseline_macro_f1": 0.4734505654701001,
+    "majority_baseline_f1_per_class": [
+      0.70322297002066,
+      0.24367816091954023
+    ],
+    "per_label": {
+      "Boredom": {
+        "acc": 0.6434977578475336,
+        "balanced_accuracy": 0.5555360748361263,
+        "macro_f1": 0.5406975614495289,
+        "f1_per_class": [
+          0.7579908675799086,
+          0.32340425531914896
+        ],
+        "recall_per_class": [
+          0.7078891257995735,
+          0.40318302387267907
+        ],
+        "scored_clips": 1784,
+        "prediction_counts": [
+          1221,
+          563
+        ],
+        "confusion_matrix": [
+          [
+            996,
+            411
+          ],
+          [
+            225,
+            152
+          ]
+        ],
+        "majority_label_from_train": 0,
+        "majority_baseline_accuracy": 0.7886771300448431,
+        "majority_baseline_balanced_accuracy": 0.5,
+        "majority_baseline_macro_f1": 0.44092760890003135,
+        "majority_baseline_f1_per_class": [
+          0.8818552178000627,
+          0.0
+        ]
+      },
+      "Engagement": {
+        "acc": 0.5117713004484304,
+        "balanced_accuracy": 0.5600611063464838,
+        "macro_f1": 0.38694666008582707,
+        "f1_per_class": [
+          0.11031664964249234,
+          0.6635766705291618
+        ],
+        "recall_per_class": [
+          0.6136363636363636,
+          0.5064858490566038
+        ],
+        "scored_clips": 1784,
+        "prediction_counts": [
+          891,
+          893
+        ],
+        "confusion_matrix": [
+          [
+            54,
+            34
+          ],
+          [
+            837,
+            859
+          ]
+        ],
+        "majority_label_from_train": 1,
+        "majority_baseline_accuracy": 0.9506726457399103,
+        "majority_baseline_balanced_accuracy": 0.5,
+        "majority_baseline_macro_f1": 0.48735632183908045,
+        "majority_baseline_f1_per_class": [
+          0.0,
+          0.9747126436781609
+        ]
+      },
+      "Confusion": {
+        "acc": 0.8587443946188341,
+        "balanced_accuracy": 0.5427401453967483,
+        "macro_f1": 0.5442021550552958,
+        "f1_per_class": [
+          0.9228413962033069,
+          0.16556291390728478
+        ],
+        "recall_per_class": [
+          0.9262446220036877,
+          0.1592356687898089
+        ],
+        "scored_clips": 1784,
+        "prediction_counts": [
+          1639,
+          145
+        ],
+        "confusion_matrix": [
+          [
+            1507,
+            120
+          ],
+          [
+            132,
+            25
+          ]
+        ],
+        "majority_label_from_train": 0,
+        "majority_baseline_accuracy": 0.9119955156950673,
+        "majority_baseline_balanced_accuracy": 0.5,
+        "majority_baseline_macro_f1": 0.4769862210495456,
+        "majority_baseline_f1_per_class": [
+          0.9539724420990912,
+          0.0
+        ]
+      },
+      "Frustration": {
+        "acc": 0.890695067264574,
+        "balanced_accuracy": 0.5079518779342723,
+        "macro_f1": 0.5044663269855605,
+        "f1_per_class": [
+          0.9419470080381066,
+          0.06698564593301436
+        ],
+        "recall_per_class": [
+          0.9284037558685446,
+          0.0875
+        ],
+        "scored_clips": 1784,
+        "prediction_counts": [
+          1655,
+          129
+        ],
+        "confusion_matrix": [
+          [
+            1582,
+            122
+          ],
+          [
+            73,
+            7
+          ]
+        ],
+        "majority_label_from_train": 0,
+        "majority_baseline_accuracy": 0.9551569506726457,
+        "majority_baseline_balanced_accuracy": 0.5,
+        "majority_baseline_macro_f1": 0.48853211009174313,
+        "majority_baseline_f1_per_class": [
+          0.9770642201834863,
+          0.0
+        ]
+      }
+    },
+    "confusion_class_order": [
+      0,
+      1
+    ]
+  }
+}
