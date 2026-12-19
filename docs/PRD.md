@@ -70,6 +70,51 @@ Camera/mic user ke browser se aayega.
   number bataya jayega.
 - Model weights repo/deploy mein pakke intezaam ke saath rahenge
 
+### 5.1 Ab tak ka asal nateeja (DAiSEE, 2026-12-19)
+
+| Cheez | Target | Asal |
+| --- | --- | --- |
+| DAiSEE exact accuracy (Test) | 0.90 | **0.7262** |
+| DAiSEE balanced accuracy (Test) | gate: 0.55 | **0.5416** |
+| DAiSEE macro-F1 (Test) | — | **0.494** |
+| Test majority baseline (exact) | — | 0.9016 |
+| Gate-qualified model mila? | haan | **nahi** |
+
+- Binary branch (0/1 low, 2/3 high) par teen runs hue. Koi bhi arm gate pass
+  nahi kar paya: exact accuracy majority se upar **aur** balanced accuracy 0.55
+  se upar, dono ek saath nahi mile.
+- Jo checkpoint save hua wo `models/daisee/` me hai aur saaf likha hai ki wo
+  **not gate-qualified** hai. Exact accuracy par wo majority se 17.5 pp neeche
+  hai, balanced accuracy par 4.2 pp upar.
+- Poora detail, per-head table aur agla plan: `docs/daisee-results.md`.
+- Sabak: 0.9 ka target is dataset par nahi mil sakta. Label khud insaan ke
+  subjective rating hain, aur published range 48–64% hai. Aage bhi asal number
+  hi report hoga.
+
+### 5.2 Bacha hua model kaam
+
+Teen hisse bache hain. Har ek par wahi rule: ek Test pass, majority baseline
+saath, asal number, jhooth nahi.
+
+1. **CREMA-D audio (emotion branch, sirf awaaz).** 7,442 clips, 6 emotion
+   (angry, disgust, fear, happy, neutral, sad), 91 actors. Plan: log-mel / MFCC
+   features par CNN, ya pretrained audio encoder. Split actor-disjoint hoga,
+   warna same actor ke clips train aur test dono me chale jayenge. Metric:
+   accuracy + balanced accuracy + per-class F1. Imandari se: 6-class par
+   speaker-disjoint 0.9 nahi aata; jo aayega wahi likha jayega.
+2. **CREMA-D video (chehra).** Wahi clips, sirf face crop se. Plan: EfficientNet
+   backbone, clip-level pooling. Ye audio ke saath fuse hoga, isliye audio ke
+   baad hi. Agar video branch audio se kaafi kamzor nikla to fusion me uska
+   weight kam hoga aur wo report me likha jayega.
+3. **HCI rules (keyboard/mouse).** Yahan training nahi, rules hain: typing speed,
+   pause pattern, backspace rate, mouse velocity, click rate se stress aur
+   engagement index. Inko session-level labels ke against calibrate karenge,
+   aur saaf likhenge ki ye rules hain, seekha hua model nahi.
+
+Order: audio pehle (sabse sasta aur sabse saaf signal), phir video, phir HCI
+rules, phir TCMT fusion. Fusion ka number tabhi likha jayega jab teenon branch
+alag-alag verify ho jayen.
+
 ## 6. Technical dhancha
 
 - **Frontend:** React + TypeScript + Tailwind (Vite), Vercel par deploy
